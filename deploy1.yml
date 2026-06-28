@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: blue
+  labels:
+    version: v1
+    env: blue
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      version: v1
+      env: blue
+  template:
+    metadata:
+      labels:
+        version: v1
+        env: blue
+    spec:
+      containers:
+        - name: cont1
+          image: swarnakalle/car:v1
+          ports:
+            - containerPort: 80
+      
